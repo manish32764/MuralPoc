@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          mural:
+            client-id: ${MURAL_CLIENT_ID}
+            client-secret: ${MURAL_CLIENT_SECRET}
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            authorization-grant-type: authorization_code
+            scope:
+              - murals:read
+              - rooms:read
+              - identity:read
+        provider:
+          mural:
+            authorization-uri: https://app.mural.co/api/public/v1/authorization/oauth2/
+            token-uri: https://app.mural.co/api/public/v1/authorization/oauth2/token
+            user-info-uri: https://app.mural.co/api/public/v1/users/me
+            user-info-authentication-method: header
+            user-name-attribute: id
+
+azure:
+  openai:
+    endpoint: ${AZURE_OPENAI_ENDPOINT}
+    api-key: ${AZURE_OPENAI_API_KEY}
+    deployment-name: ${AZURE_OPENAI_DEPLOYMENT:gpt-4o}
+
+mural:
+  api:
+    base-url: https://app.mural.co/api/public/v1
+
+logging:
+  level:
+    com.muralanalyzer: DEBUG
